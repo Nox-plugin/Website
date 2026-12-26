@@ -28,9 +28,10 @@
       <a href="#top" class="font-bold tracking-wider text-white text-sm sm:text-base">
         ALARM <span class="text-red-500">|</span> Minecraft 26.3
       </a>
-      <div class="flex items-center gap-6 text-sm font-medium text-gray-300">
+      <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-gray-300">
         <a href="#einblicke" class="hover:text-white transition">Einblicke</a>
         <a href="#regelwerk" class="hover:text-white transition">Regelwerk</a>
+        <a href="#banned-items" class="hover:text-white transition">Banned Items</a>
         <a href="#ip" onclick="copyIP(event)" class="hover:text-white transition">Server-IP</a>
       </div>
     </div>
@@ -190,6 +191,58 @@
     <div id="rules-container" class="space-y-4"></div>
     <p class="mt-8 text-right text-sm font-semibold text-red-400">-By Nox</p>
   </main>
+
+  <!-- Banned Items Section -->
+  <section id="banned-items" class="max-w-4xl mx-auto px-6 pb-20 w-full">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-3">
+      Banned Items
+    </h2>
+    <p class="text-center text-gray-400 mb-10 text-sm sm:text-base">
+      Folgende Gegenstände und Effekte sind auf dem Server gesperrt bzw. im Kampf deaktiviert.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="bg-red-950/20 border border-red-500/30 rounded-xl p-5 hover:border-red-500/60 transition">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
+        <h3 class="text-lg font-semibold text-white mt-1">Netherite Upgrade Templates</h3>
+      </div>
+
+      <div class="bg-red-950/20 border border-red-500/30 rounded-xl p-5 hover:border-red-500/60 transition">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
+        <h3 class="text-lg font-semibold text-white mt-1">Stärke II</h3>
+      </div>
+
+      <div class="bg-red-950/20 border border-red-500/30 rounded-xl p-5 hover:border-red-500/60 transition">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
+        <h3 class="text-lg font-semibold text-white mt-1">Totems</h3>
+      </div>
+
+      <div class="bg-red-950/20 border border-red-500/30 rounded-xl p-5 hover:border-red-500/60 transition">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
+        <h3 class="text-lg font-semibold text-white mt-1">Mace</h3>
+      </div>
+
+      <div class="bg-red-950/20 border border-red-500/30 rounded-xl p-5 hover:border-red-500/60 transition">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
+        <h3 class="text-lg font-semibold text-white mt-1">Respawn Anchors</h3>
+      </div>
+
+      <div class="bg-red-950/20 border border-red-500/30 rounded-xl p-5 hover:border-red-500/60 transition">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
+        <h3 class="text-lg font-semibold text-white mt-1">End Crystals</h3>
+      </div>
+    </div>
+
+    <div class="mt-4 bg-white/5 border border-amber-500/40 rounded-xl p-5 flex items-center gap-4">
+      <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 text-amber-400 font-bold">
+        !
+      </div>
+      <div>
+        <h3 class="text-base sm:text-lg font-semibold text-amber-400">Spear im Combat deaktiviert</h3>
+        <p class="text-gray-300 text-sm">Der Spear ist während des Kampfes (Combat) deaktiviert.</p>
+      </div>
+    </div>
+  </section>
 
   <footer class="border-t border-white/10 py-6 text-center text-xs text-gray-500">
     ALARM &middot; Minecraft 26.3 &middot; hosted by noyxr &middot; alarm.swiftservers.org
