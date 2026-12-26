@@ -12,7 +12,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .hero-bg {
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(14,14,17,0.88) 100%), url('Logo%201.jpeg');
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(14,14,17,0.92) 100%), url('Logo%201.jpeg');
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
@@ -28,6 +28,7 @@
         ALARM <span class="text-red-500">|</span> Minecraft 26.3
       </a>
       <div class="flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#einblicke" class="hover:text-white transition">Einblicke</a>
         <a href="#regelwerk" class="hover:text-white transition">Regelwerk</a>
         <a href="#ip" onclick="copyIP(event)" class="hover:text-white transition">Server-IP</a>
       </div>
@@ -36,12 +37,6 @@
 
   <!-- Hero Section -->
   <header id="top" class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-16 relative">
-    <!-- Kleiner Upload-Button nur falls Logo 1.jpeg lokal nicht gefunden wird -->
-    <label class="absolute top-20 right-4 bg-black/60 hover:bg-black/80 border border-white/20 text-xs text-gray-300 px-3 py-1.5 rounded cursor-pointer transition">
-      Hintergrund testen
-      <input type="file" accept="image/*" class="hidden" onchange="previewBg(event)" />
-    </label>
-
     <h1 class="text-6xl sm:text-8xl font-extrabold tracking-tight text-red-500 drop-shadow-[0_4px_20px_rgba(239,68,68,0.4)]">
       ALARM
     </h1>
@@ -65,7 +60,6 @@
 
     <!-- 3 Feature Icons -->
     <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-3xl w-full">
-      <!-- Start bei Join -->
       <div class="flex flex-col items-center gap-3">
         <div class="w-14 h-14 rounded-full border-2 border-white/80 flex items-center justify-center bg-black/30">
           <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -75,7 +69,6 @@
         <span class="font-medium text-white text-sm sm:text-base">Start bei Join</span>
       </div>
 
-      <!-- Gute Verbindung -->
       <div class="flex flex-col items-center gap-3">
         <div class="w-14 h-14 rounded-full border-2 border-white/80 flex items-center justify-center bg-black/30">
           <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -85,7 +78,6 @@
         <span class="font-medium text-white text-sm sm:text-base">Gute Verbindung</span>
       </div>
 
-      <!-- Nette Community -->
       <div class="flex flex-col items-center gap-3">
         <div class="w-14 h-14 rounded-full border-2 border-white/80 flex items-center justify-center bg-black/30">
           <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -97,16 +89,92 @@
     </div>
   </header>
 
-  <!-- Regelwerk Section -->
-  <main id="regelwerk" class="max-w-4xl mx-auto px-6 py-24 w-full flex-grow">
-    <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-4">Regelwerk</h2>
+  <!-- Einblicke / Galerie Section -->
+  <section id="einblicke" class="max-w-5xl mx-auto px-6 py-20 w-full">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-4">Server-Einblicke</h2>
     <p class="text-center text-gray-400 mb-12 text-sm sm:text-base">
-      Bitte halte dich an alle Regeln, damit das Projekt für alle fair und spaßig bleibt.
+      Klicke auf ein Bild, um es in voller Größe anzusehen.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
+        <img
+          src="image_3ef571.jpg"
+          alt="Versteck des einzigen Villagers bei Nacht"
+          onclick="openLightbox(this.src)"
+          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+        />
+        <div class="p-5">
+          <h3 class="text-lg font-semibold text-red-400 mb-1">Der einzige Villager</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Der einzige Villager auf dem gesamten Server – findet ihn! PS: Er tradet Äpfel und ist unsterblich.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
+        <img
+          src="image_3ea3f4.jpg"
+          alt="Der unsterbliche Villager am Lagerfeuer"
+          onclick="openLightbox(this.src)"
+          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+        />
+        <div class="p-5">
+          <h3 class="text-lg font-semibold text-red-400 mb-1">Apfel-Handel am Lagerfeuer</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Mitten im Wald versteckt wartet er an seinem Lagerfeuer auf euch – und lässt sich nicht aufhalten.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
+        <img
+          src="image_3ea036.jpg"
+          alt="Die Player Wall"
+          onclick="openLightbox(this.src)"
+          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+        />
+        <div class="p-5">
+          <h3 class="text-lg font-semibold text-red-400 mb-1">Player Wall</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Hier hängen die Köpfe der Spieler – verewigt an der offiziellen Player Wall.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
+        <img
+          src="image_3e9ff8.jpg"
+          alt="Der Server Spawn"
+          onclick="openLightbox(this.src)"
+          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+        />
+        <div class="p-5">
+          <h3 class="text-lg font-semibold text-red-400 mb-1">Der Spawn</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Hier beginnt dein Abenteuer auf ALARM – folge dem lila Beacon.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regelwerk Section -->
+  <main id="regelwerk" class="max-w-4xl mx-auto px-6 py-20 w-full flex-grow">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-2">
+      Offizielles Regelwerk des Projekts „Alarm“
+    </h2>
+    <p class="text-center text-gray-400 mb-10 text-sm sm:text-base max-w-2xl mx-auto">
+      Gültig für alle Teilnehmerinnen und Teilnehmer, Teammitglieder und Gäste. Mit dem Betreten des Servers werden diese Regeln vorbehaltlos anerkannt.
     </p>
 
     <div id="rules-container" class="space-y-4">
       <!-- Regeln werden per JS geladen -->
     </div>
+
+    <p class="mt-8 text-right text-sm font-semibold text-red-400">
+      -By Nox
+    </p>
   </main>
 
   <!-- Footer -->
@@ -114,38 +182,127 @@
     ALARM &middot; Minecraft 26.3 &middot; hosted by noyxr &middot; alarm.swiftservers.org
   </footer>
 
+  <!-- Lightbox für große Bilder -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4 cursor-zoom-out">
+    <img id="lightbox-img" src="" alt="Großansicht" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border border-white/10" />
+  </div>
+
   <script>
     const SERVER_IP = "alarm.swiftservers.org";
 
-    // Hier kannst du später dein finales Regelwerk eintragen:
     const RULES_DATA = [
       {
-        title: "§1 – Respekt & Verhalten",
-        text: "Platzhalter: Beleidigungen, Mobbing oder unnötige Provokationen sind untersagt."
+        title: "§ 1 Geltungsbereich & Grundsatz",
+        paragraphs: [
+          "Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server Alarm sowie auf allen zugehörigen Kommunikationsplattformen."
+        ],
+        bullets: [
+          "Umgehungsverbot: Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen. Entscheidend ist nicht nur der exakte Wortlaut, sondern der Sinn und Zweck der jeweiligen Regel. Das Ausnutzen von nicht explizit genannten Lücken im Regelwerk wird genauso geahndet wie ein direkter Regelverstoß.",
+          "Unwissenheit schützt vor Strafe nicht: Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten."
+        ]
       },
       {
-        title: "§2 – Fairness & Clients",
-        text: "Platzhalter: Hacks, Cheats, X-Ray oder verbotene Modifikationen führen zum sofortigen Ausschluss."
+        title: "§ 2 Spielprinzip & Erlaubte Handlungen",
+        paragraphs: [
+          "Das Projekt „Alarm“ ist ein kompetitives Survival-Projekt. Folgende Handlungen sind ausdrücklich erlaubt:"
+        ],
+        bullets: [
+          "PvP: Das Bekämpfen und Töten anderer Spieler ist ohne vorherige Ankündigung zulässig.",
+          "Griefing & Raiding: Das Zerstören, Plündern und Verwüsten fremder Basen, Farmen und Bauwerke ist fester Bestandteil des Spielprinzips und jederzeit erlaubt.",
+          "Täuschung & Verrat: Spielinterne Intrigen, Fallen und taktische Täuschungen sind gestattet, sofern sie keine externen Regeln brechen."
+        ]
       },
       {
-        title: "§3 – Projekt-Regeln",
-        text: "Platzhalter: Hier folgen deine genauen Regeln für Alarm, PvP, Basen und Events."
+        title: "§ 3 Verbot von Hacks, Cheats & unerlaubten Modifikationen",
+        paragraphs: [
+          "Jegliche Nutzung von Software, Modifikationen, Ressource-Packs oder Hardware-Hilfsmitteln, die einen unfairen Vorteil gegenüber einem regulären Vanilla-Spieler verschaffen, ist strikt verboten. Dies umfasst insbesondere, aber nicht abschließend:"
+        ],
+        bullets: [
+          "Combat-Hacks: KillAura, Reach, Velocity/Anti-Knockback, AutoClicker, AimAssist, TriggerBot, Hitbox-Erweiterungen, Crystal/Anchor-Macros.",
+          "Movement-Hacks: Fly, Speed, Jesus, Spider, NoFall, Step, Blink, Timer.",
+          "Render- & Info-Vorteile: X-Ray, ESP, Tracers, CaveFinder, Fullbright, Freecam, Health-Indicators, Radar/Minimap mit Spieleranzeige.",
+          "Beweislast & Verweigerung: Die Serverleitung behält sich das Recht vor, Spieler bei begründetem Verdacht einer Hack-Kontrolle zu unterziehen. Das Verlassen des Servers, Löschen von Dateien oder Verweigern der Kontrolle wird als Schuldeingeständnis gewertet.",
+          "Strafmaß: Permanenter Ausschluss vom Server sowie vollständiger Wipe des Inventars, der Enderchest, aller Basen und Statistiken."
+        ]
+      },
+      {
+        title: "§ 4 Verbot von Bugs, Glitches & Exploits",
+        paragraphs: [
+          "Das bewusste Ausnutzen von Spielfehlern, Server-Lags, Plugin-Fehlern oder Mechaniken, die nicht vom Entwicklerteam beabsichtigt sind, ist verboten. Darunter fallen unter anderem:"
+        ],
+        bullets: [
+          "Duplizierung: Jegliche Art der Gegenstands- oder Block-Vervielfältigung.",
+          "Out-of-Bounds & Glitches: Das Durchdringen von Wänden, Bedrock oder Barrieren sowie Chunk-Banning/Lag-Maschinen.",
+          "Meldepflicht: Entdeckte Bugs oder Exploits sind unverzüglich und vertraulich einem Teammitglied zu melden. Das Verschweigen oder Weitergeben an Dritte ist strafbar.",
+          "Strafmaß: Je nach Schweregrad und entstandener Bereicherung: Vollständige Konfiszierung aller unrechtmäßig erlangten Items/Vorteile + temporärer Bann bis hin zum permanenten Bann."
+        ]
+      },
+      {
+        title: "§ 5 Team-Haftung & Mitwisserschaft",
+        paragraphs: [
+          "Das Projekt sieht feste 2er-Teams vor. Innerhalb eines Teams gilt das Prinzip der kollektiven Verantwortung.",
+          "Wird ein Mitglied eines 2er-Teams des Hackens, Cheatens oder schwerwiegenden Exploiting überführt, treten automatisch folgende Maßnahmen in Kraft:"
+        ],
+        bullets: [
+          "1. Gegen den Täter: Sofortiger vollständiger Clear sowie permanenter Bann.",
+          "2. Gegen den Teammate: Sofortige Hack-Kontrolle (verpflichtende Überprüfung auf eigene unerlaubte Modifikationen, Logs und Verbindungen); Status „Unter Beobachtung“ (selbst bei negativem Check mindestens 5 Tage verschärfte Beobachtung); Mitwisserschaft & Profit (bei Wissen, Duldung oder direktem Profit ebenfalls vollständiger Clear sowie temporärer bis permanenter Bann).",
+          "Pflicht zur Selbstanzeige: Ein Teammate, der bemerkt, dass sein Partner unerlaubte Mittel nutzt, ist verpflichtet, dies sofort der Serverleitung zu melden. Erfolgt eine rechtzeitige, freiwillige Meldung, kann die Serverleitung von einer Bestrafung des meldenden Teammates absehen."
+        ]
+      },
+      {
+        title: "§ 6 Respektvoller Umgang & Sozialverhalten",
+        paragraphs: [
+          "Auch wenn im Spiel zerstört und gekämpft wird, gilt außerhalb des Spielprinzips ein Mindestmaß an Respekt. Es heißt: „Hart im Spiel, fair im Ton.“ Verboten sind:"
+        ],
+        bullets: [
+          "Schwere Beleidigungen, Mobbing, Drohungen, Rassismus, Sexismus, Extremismus sowie jegliche Form von Diskriminierung.",
+          "Doxxing & Real-Life-Angriffe: Das Veröffentlichen oder Androhen von privaten Daten oder DDoS-Angriffe.",
+          "Chat-Spam & Werbung: Massives Spammen, übermäßiger Caps-Lock-Gebrauch oder Fremdwerbung für andere Server.",
+          "Strafmaß: Bei leichtem Fehlverhalten: Verwarnung & Mute. Bei schweren Beleidigungen: Temporärer Bann. Bei Doxxing, Rassismus oder DDoS-Drohungen: Sofortiger, permanenter Bann und ggf. rechtliche Schritte."
+        ]
+      },
+      {
+        title: "§ 7 Account-Sicherheit, Zweitaccounts & Bannumgehung",
+        paragraphs: [
+          "Jeder Spieler haftet uneingeschränkt für seinen eigenen Account. Ausreden wie „Mein Bruder/Freund hat an meinem PC gespielt“ oder „Ich wurde gehackt“ werden nicht anerkannt."
+        ],
+        bullets: [
+          "Strikte Ein-Account-Pflicht: Die Nutzung von Zweitaccounts ist generell verboten und führt sofort zum Bann – völlig unabhängig davon, ob der Hauptaccount aktiv gebannt ist oder nicht. Ebenso ist jegliche Form von Bannumgehung untersagt.",
+          "Strafmaß: Permanenter Ausschluss aller beteiligten Accounts sowie eine IP-Sperre."
+        ]
+      },
+      {
+        title: "§ 8 Durchsetzung & Ermessensspielraum der Leitung",
+        paragraphs: [
+          "Die Projektleitung behält sich das Hausrecht vor. Sie hat in nicht eindeutig geregelten Fällen oder bei extremem Fehlverhalten die alleinige Entscheidungsgewalt.",
+          "Entscheidungen des Teams sind während des laufenden Spielbetriebs zu akzeptieren. Einwände können sachlich per Ticket oder Direktnachricht eingereicht werden; öffentliches Diskutieren oder Hetzen gegen Entscheidungen führt zu weiteren Sanktionen."
+        ]
       }
     ];
 
-    // Regeln rendern
     const container = document.getElementById("rules-container");
     RULES_DATA.forEach((rule) => {
-      const card = document.createElement("div");
+      const card = document.createElement("article");
       card.className = "bg-white/5 border border-white/10 rounded-xl p-6 hover:border-red-500/40 transition";
+
+      const paragraphsHtml = (rule.paragraphs || [])
+        .map((p) => `<p class="text-gray-300 text-sm sm:text-base leading-relaxed mt-2">${p}</p>`)
+        .join("");
+
+      const bulletsHtml = (rule.bullets && rule.bullets.length)
+        ? `<ul class="mt-3 space-y-2 list-disc list-inside text-gray-300 text-sm sm:text-base leading-relaxed">${
+            rule.bullets.map((b) => `<li>${b}</li>`).join("")
+          }</ul>`
+        : "";
+
       card.innerHTML = `
-        <h3 class="text-lg font-semibold text-red-400 mb-1">${rule.title}</h3>
-        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">${rule.text}</p>
+        <h3 class="text-lg sm:text-xl font-semibold text-red-400">${rule.title}</h3>
+        ${paragraphsHtml}
+        ${bulletsHtml}
       `;
       container.appendChild(card);
     });
 
-    // IP kopieren
     function copyIP(e) {
       if (e) e.preventDefault();
       navigator.clipboard.writeText(SERVER_IP).then(() => {
@@ -155,16 +312,17 @@
       });
     }
 
-    // Lokales Hintergrundbild testen
-    function previewBg(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById("top").style.backgroundImage =
-          `linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(14,14,17,0.88) 100%), url('${e.target.result}')`;
-      };
-      reader.readAsDataURL(file);
+    function openLightbox(src) {
+      const lb = document.getElementById("lightbox");
+      document.getElementById("lightbox-img").src = src;
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
     }
   </script>
 </body>
