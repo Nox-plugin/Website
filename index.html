@@ -105,17 +105,19 @@
           <div id="villager-track" class="flex h-full w-full transition-transform duration-300 ease-out">
             <div class="min-w-full h-full relative">
               <img
-                data-candidates="./image_3ef571.jpg,./image_3ef571.jpeg,./image_3ef571.png,./villager-1.jpg,./villager-1.jpeg"
-                alt="Versteck des einzigen Villagers bei Nacht"
+                src="./2026-12-25_20.40.56.png"
+                alt="Versteck des einzigen Villagers"
                 onclick="openLightbox(this.src)"
+                onerror="handleImgError(this, '2026-12-25_20.40.56.png')"
                 class="w-full h-full object-cover cursor-pointer"
               />
             </div>
             <div class="min-w-full h-full relative">
               <img
-                data-candidates="./image_3ea3f4.jpg,./image_3ea3f4.jpeg,./image_3ea3f4.png,./villager-2.jpg,./villager-2.jpeg"
-                alt="Der unsterbliche Villager am Lagerfeuer"
+                src="./2026-12-25_20.59.06.png"
+                alt="Der unsterbliche Villager"
                 onclick="openLightbox(this.src)"
+                onerror="handleImgError(this, '2026-12-25_20.59.06.png')"
                 class="w-full h-full object-cover cursor-pointer"
               />
             </div>
@@ -141,9 +143,10 @@
       <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
         <div class="h-64 bg-black/60 overflow-hidden">
           <img
-            data-candidates="./image_3ea036.jpg,./image_3ea036.jpeg,./image_3ea036.png,./player-wall.jpg,./player-wall.jpeg"
+            src="./2026-12-26_11.48.16.png"
             alt="Die Player Wall"
             onclick="openLightbox(this.src)"
+            onerror="handleImgError(this, '2026-12-26_11.48.16.png')"
             class="w-full h-full object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
           />
         </div>
@@ -159,9 +162,10 @@
       <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
         <div class="h-64 bg-black/60 overflow-hidden">
           <img
-            data-candidates="./image_3e9ff8.jpg,./image_3e9ff8.jpeg,./image_3e9ff8.png,./spawn.jpg,./spawn.jpeg"
+            src="./2026-12-26_11.48.36.png"
             alt="Der Server Spawn"
             onclick="openLightbox(this.src)"
+            onerror="handleImgError(this, '2026-12-26_11.48.36.png')"
             class="w-full h-full object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
           />
         </div>
@@ -288,47 +292,6 @@
       container.appendChild(card);
     });
 
-    function loadCandidates(urls, onSuccess, onFail) {
-      let i = 0;
-      function tryNext() {
-        if (i >= urls.length) {
-          onFail(urls);
-          return;
-        }
-        const url = urls[i++];
-        const testImg = new Image();
-        testImg.onload = () => onSuccess(url);
-        testImg.onerror = tryNext;
-        testImg.src = url;
-      }
-      tryNext();
-    }
-
-    loadCandidates(
-      ["./Logo%201.jpeg", "./Logo 1.jpeg", "./logo.jpg", "./logo.jpeg", "./logo.png", "./Logo.jpg"],
-      (url) => {
-        document.getElementById("top").style.setProperty("--hero-img", `url('${url}')`);
-      },
-      () => {}
-    );
-
-    document.querySelectorAll("img[data-candidates]").forEach((img) => {
-      const candidates = img.dataset.candidates.split(",").map((s) => s.trim()).filter(Boolean);
-      loadCandidates(
-        candidates,
-        (url) => {
-          img.src = url;
-        },
-        (tried) => {
-          img.onclick = null;
-          const box = document.createElement("div");
-          box.className = "w-full h-full flex flex-col items-center justify-center p-4 text-center text-xs text-gray-400 bg-black/70";
-          box.innerHTML = `<span class="text-red-400 font-semibold mb-1">Nicht gefunden</span><code class="break-all">${tried[0]}</code>`;
-          img.replaceWith(box);
-        }
-      );
-    });
-
     let villagerIndex = 0;
     let swipeStartX = null;
 
@@ -348,6 +311,16 @@
       const diff = e.clientX - swipeStartX;
       swipeStartX = null;
       if (Math.abs(diff) > 40) moveVillager(diff < 0 ? 1 : -1);
+    }
+
+    function handleImgError(img, fileName) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      img.onclick = null;
+      const box = document.createElement("div");
+      box.className = "w-full h-full flex flex-col items-center justify-center p-4 text-center text-xs text-gray-400 bg-black/70";
+      box.innerHTML = `<span class="text-red-400 font-semibold mb-1">Nicht gefunden</span><code class="break-all">${fileName}</code>`;
+      img.replaceWith(box);
     }
 
     function copyIP(e) {
