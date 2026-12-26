@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALARM | Minecraft 26.3</title>
-  <meta name="description" content="Das Minecraft-Projekt ALARM auf Version 26.3 – hosted by noyxr. Start am 01.01.2027 um 19:00 Uhr CET." />
+  <meta name="description" content="ALARM auf Minecraft 26.3 – gehostet von noyxr. Start am 01.01.2027 um 19:00 Uhr CET." />
 
-  <!-- Favicon & Link-Vorschau -->
   <link rel="icon" type="image/jpeg" href="./Logo%201.jpeg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ALARM | Minecraft 26.3" />
-  <meta property="og:description" content="Server-IP: alarm.swiftservers.org · Start am 01.01.2027 um 19:00 Uhr CET · hosted by noyxr." />
+  <meta property="og:description" content="IP: alarm.swiftservers.org · Start am 01.01.2027 um 19:00 Uhr CET · by noyxr." />
   <meta property="og:image" content="./Logo%201.jpeg" />
   <meta name="theme-color" content="#ef4444" />
 
@@ -18,7 +17,6 @@
   <style>
     :root {
       --bg-main: #08080b;
-      --bg-elevated: #0e0e14;
       --accent: #ef4444;
     }
     body {
@@ -55,9 +53,41 @@
       mask-image: linear-gradient(to bottom, transparent 20%, black 100%);
       -webkit-mask-image: linear-gradient(to bottom, transparent 20%, black 100%);
     }
+    /* Weicher Farb-Glow statt hartem Strich */
     .section-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.45), rgba(168, 85, 247, 0.35), transparent);
+      position: relative;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .section-divider::before {
+      content: "";
+      position: absolute;
+      inset-x: 0;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(239, 68, 68, 0.15) 18%,
+        rgba(239, 68, 68, 0.75) 42%,
+        rgba(168, 85, 247, 0.75) 58%,
+        rgba(168, 85, 247, 0.15) 82%,
+        transparent 100%
+      );
+      filter: blur(0.4px);
+    }
+    .section-divider::after {
+      content: "";
+      position: relative;
+      width: 140px;
+      height: 18px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.35), rgba(168, 85, 247, 0.18) 55%, transparent 75%);
+      filter: blur(6px);
     }
     .glass-card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
@@ -101,6 +131,7 @@
 
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
         <a href="#einblicke" class="nav-link hover:text-white transition">Einblicke</a>
+        <a href="#plugins" class="nav-link hover:text-white transition">Plugins</a>
         <a href="#regelwerk" class="nav-link hover:text-white transition">Regelwerk</a>
         <a href="#banned-items" class="nav-link hover:text-white transition">Banned Items</a>
         <button type="button" onclick="copyIP(event)" class="px-4 py-1.5 rounded-lg bg-purple-600/90 hover:bg-purple-500 text-white text-xs font-semibold transition cursor-pointer">
@@ -123,6 +154,7 @@
 
     <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 px-5 py-4 space-y-3 text-sm font-medium text-gray-200">
       <a href="#einblicke" onclick="closeMobileMenu()" class="block py-1 hover:text-red-400 transition">Einblicke</a>
+      <a href="#plugins" onclick="closeMobileMenu()" class="block py-1 hover:text-red-400 transition">Plugins</a>
       <a href="#regelwerk" onclick="closeMobileMenu()" class="block py-1 hover:text-red-400 transition">Regelwerk</a>
       <a href="#banned-items" onclick="closeMobileMenu()" class="block py-1 hover:text-red-400 transition">Banned Items</a>
       <button type="button" onclick="copyIP(event); closeMobileMenu();" class="w-full text-left py-1 text-purple-400 hover:text-purple-300 transition cursor-pointer">
@@ -131,14 +163,14 @@
     </div>
   </nav>
 
-  <!-- Hero Section mit weichem Auslauf -->
+  <!-- Hero Section -->
   <header id="top" class="hero-bg min-h-[104vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-28 relative">
     <div class="hero-fade-overlay pointer-events-none absolute inset-x-0 bottom-0 h-44"></div>
 
     <div class="relative z-10 flex flex-col items-center max-w-4xl w-full">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/15 border border-red-500/35 text-red-200 text-xs font-semibold tracking-wide mb-5 backdrop-blur-sm">
         <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-        SEASON LAUNCH · 01.01.2027 · 19:00 CET
+        Start am 01.01.2027 · 19:00 CET
       </div>
 
       <h1 class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-red-300 via-red-500 to-red-700 drop-shadow-[0_8px_32px_rgba(239,68,68,0.45)]">
@@ -146,11 +178,10 @@
       </h1>
 
       <p class="mt-4 max-w-2xl text-sm sm:text-lg text-gray-200 leading-relaxed">
-        Das Minecraft-Projekt auf Version <span class="font-semibold text-white">26.3</span> – hosted by <span class="font-semibold text-white">noyxr</span>.
-        Überlebe, baue deine Base und sei bereit, wenn der Alarm losgeht.
+        Survival auf <span class="font-semibold text-white">26.3</span> – gehostet von <span class="font-semibold text-white">noyxr</span>.
+        Bau dir was auf, halt dein Team zusammen und sei da, wenn’s losgeht.
       </p>
 
-      <!-- Server-IP + Live-Status -->
       <div class="mt-8 flex flex-col items-center gap-3 w-full">
         <button
           id="ip"
@@ -168,10 +199,10 @@
       </div>
 
       <p id="copy-feedback" class="mt-2 text-xs text-emerald-400 h-4 opacity-0 transition-opacity duration-300">
-        IP in die Zwischenablage kopiert!
+        IP kopiert!
       </p>
 
-      <!-- Server-Countdown -->
+      <!-- Countdown -->
       <div id="countdown-box" class="mt-4 bg-black/70 border border-red-500/45 rounded-2xl px-4 sm:px-6 py-5 backdrop-blur-md max-w-md w-full transition">
         <div class="flex items-center justify-center gap-2 mb-3">
           <span id="countdown-dot" class="w-2 h-2 rounded-full bg-red-500"></span>
@@ -202,12 +233,12 @@
         </p>
       </div>
 
-      <!-- 3 Feature Icons -->
+      <!-- 3 Kurz-Infos -->
       <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl w-full">
         <div class="glass-card rounded-2xl p-4 sm:p-5 flex sm:flex-col items-center gap-3 sm:gap-2.5 text-left sm:text-center">
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-red-500/15 border border-red-500/35 flex items-center justify-center text-red-300 shrink-0">
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 14.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
             </svg>
           </div>
           <span class="font-semibold text-white text-sm">Start bei Join</span>
@@ -236,19 +267,18 @@
 
   <div class="section-divider max-w-6xl mx-auto w-full"></div>
 
-  <!-- Einblicke / Große Vollflächen-Areale -->
-  <section id="einblicke" class="max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-24 w-full space-y-8">
+  <!-- Einblicke -->
+  <section id="einblicke" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24 w-full space-y-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Galerie &amp; Areale</span>
-        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Server-Einblicke</h2>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Screenshots</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Einblicke</h2>
       </div>
       <p class="text-sm sm:text-base text-gray-400 max-w-xl">
-        Große Vorschau-Areale für das Villager-Versteck, die Player Wall und den Spawn. Klicke auf ein Bild für die Vollbild-Ansicht.
+        Ein paar Ecken vom Server – klick drauf, wenn du sie groß sehen willst.
       </p>
     </div>
 
-    <!-- Areal 1: Villager (volle Breite) -->
     <article class="glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
       <div
         id="villager-slider"
@@ -289,26 +319,24 @@
       <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-white/[0.03] to-transparent">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Areal 01 · Lore</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Lore</span>
             <span id="villager-counter" class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-300">1 / 2</span>
           </div>
           <h3 class="text-2xl sm:text-3xl font-bold text-white mt-3">Der einzige Villager</h3>
           <p class="text-gray-300 text-sm sm:text-base leading-relaxed mt-3">
-            Der einzige Villager auf dem Server – findet ihn! PS: Er tradet Äpfel und ist unsterblich.
+            Der einzige Villager auf dem Server – wenn ihr ihn findet, habt ihr Glück. Tradet Äpfel und stirbt einfach nicht.
           </p>
         </div>
         <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
-          <span>Wischen oder Pfeile nutzen</span>
+          <span>Wischen oder Pfeile</span>
           <button type="button" onclick="openCurrentVillagerLightbox()" class="text-red-400 hover:text-red-300 font-semibold cursor-pointer">
-            Vollbild öffnen →
+            Vollbild →
           </button>
         </div>
       </div>
     </article>
 
-    <!-- Areal 2 & 3: Player Wall & Spawn (große Doppel-Areale) -->
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
-      <!-- Player Wall -->
       <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
         <div class="h-72 sm:h-96 bg-black/80 overflow-hidden">
           <img
@@ -321,19 +349,14 @@
         </div>
         <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Areal 02 · Monument</span>
-            <h3 class="text-2xl font-bold text-white mt-2">Player Wall</h3>
+            <h3 class="text-2xl font-bold text-white">Player Wall</h3>
             <p class="text-gray-300 text-sm sm:text-base leading-relaxed mt-2">
-              Hier hängen die Köpfe der Spieler – verewigt an der offiziellen Player Wall.
+              Hier hängen die Köpfe der Leute, die auf dem Server Spuren hinterlassen haben.
             </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gray-400">
-            Klicke auf das Bild für die Großansicht
           </div>
         </div>
       </article>
 
-      <!-- Spawn -->
       <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
         <div class="h-72 sm:h-96 bg-black/80 overflow-hidden">
           <img
@@ -346,14 +369,10 @@
         </div>
         <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Areal 03 · Startpunkt</span>
-            <h3 class="text-2xl font-bold text-white mt-2">Der Spawn</h3>
+            <h3 class="text-2xl font-bold text-white">Spawn</h3>
             <p class="text-gray-300 text-sm sm:text-base leading-relaxed mt-2">
-              Hier beginnt dein Abenteuer auf ALARM – folge dem lila Beacon.
+              Hier startet alles – orientier dich einfach am lila Beacon.
             </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gray-400">
-            Klicke auf das Bild für die Großansicht
           </div>
         </div>
       </article>
@@ -362,15 +381,66 @@
 
   <div class="section-divider max-w-6xl mx-auto w-full"></div>
 
-  <!-- Regelwerk Section -->
-  <main id="regelwerk" class="max-w-5xl mx-auto px-4 sm:px-8 py-20 sm:py-24 w-full flex-grow">
+  <!-- Custom Plugins by Nox -->
+  <section id="plugins" class="max-w-5xl mx-auto px-4 sm:px-8 py-16 sm:py-24 w-full">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Eigenbau</span>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Custom Plugins</h2>
+      <p class="text-gray-400 mt-3 text-sm sm:text-base max-w-xl mx-auto">
+        Komplett selbst geschrieben von Nox – kein Standard-Pack von der Stange.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30">
+            Custom by Nox
+          </span>
+          <h3 class="text-xl font-bold text-white mt-3 font-mono">AlarmPlugin</h3>
+          <p class="text-gray-300 text-sm leading-relaxed mt-2">
+            Der Kern für den Server-Ablauf, Events und die Alarm-Logik – direkt auf das Projekt zugeschnitten.
+          </p>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            Custom by Nox
+          </span>
+          <h3 class="text-xl font-bold text-white mt-3 font-mono">SpearLock</h3>
+          <p class="text-gray-300 text-sm leading-relaxed mt-2">
+            Sperrt den Spear sauber im Combat, damit Fights fair bleiben und niemand die Mechanik aushebelt.
+          </p>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">
+            Custom by Nox
+          </span>
+          <h3 class="text-xl font-bold text-white mt-3 font-mono">AlarmPlaytime</h3>
+          <p class="text-gray-300 text-sm leading-relaxed mt-2">
+            Trackt Spielzeiten zuverlässig im Hintergrund – nützlich für Übersicht, Stats und Checks.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-6xl mx-auto w-full"></div>
+
+  <!-- Regelwerk -->
+  <main id="regelwerk" class="max-w-5xl mx-auto px-4 sm:px-8 py-16 sm:py-24 w-full flex-grow">
     <div class="text-center mb-8">
-      <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Codex</span>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Regeln</span>
       <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">
         Offizielles Regelwerk des Projekts „Alarm“
       </h2>
       <p class="text-gray-400 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
-        Gültig für alle Teilnehmerinnen und Teilnehmer, Teammitglieder und Gäste. Mit dem Betreten des Servers werden diese Regeln vorbehaltlos anerkannt.
+        Gilt für alle auf dem Server und im Umfeld. Wer joint, akzeptiert das hier.
       </p>
     </div>
 
@@ -379,7 +449,7 @@
         id="rules-search"
         type="search"
         oninput="renderRules()"
-        placeholder="Regeln durchsuchen (z. B. Teammate, Griefing, Wipe)…"
+        placeholder="Nach Begriff suchen (z. B. Teammate, Griefing, Wipe)…"
         class="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500/60"
       />
       <div class="flex gap-2">
@@ -398,15 +468,15 @@
 
   <div class="section-divider max-w-6xl mx-auto w-full"></div>
 
-  <!-- Banned Items Section -->
-  <section id="banned-items" class="max-w-5xl mx-auto px-4 sm:px-8 py-20 sm:py-24 w-full">
+  <!-- Banned Items -->
+  <section id="banned-items" class="max-w-5xl mx-auto px-4 sm:px-8 py-16 sm:py-24 w-full">
     <div class="text-center mb-6">
-      <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Balance &amp; Restrictions</span>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Sperrliste</span>
       <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">
         Banned Items
       </h2>
       <p class="text-gray-400 mt-3 text-sm sm:text-base">
-        Folgende Gegenstände und Effekte sind auf dem Server gesperrt bzw. im Kampf deaktiviert.
+        Das hier ist raus bzw. im Kampf aus.
       </p>
     </div>
 
@@ -417,17 +487,17 @@
     </div>
 
     <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div data-category="banned" onclick="showToast('Netherite Upgrade Templates sind komplett gesperrt.')" class="glass-card border-red-500/30 bg-red-950/20 rounded-2xl p-6 cursor-pointer">
+      <div data-category="banned" onclick="showToast('Netherite Upgrade Templates sind gesperrt.')" class="glass-card border-red-500/30 bg-red-950/20 rounded-2xl p-6 cursor-pointer">
         <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
         <h3 class="text-lg font-semibold text-white mt-1.5">Netherite Upgrade Templates</h3>
       </div>
 
-      <div data-category="banned" onclick="showToast('Stärke II ist auf dem Server gesperrt.')" class="glass-card border-red-500/30 bg-red-950/20 rounded-2xl p-6 cursor-pointer">
+      <div data-category="banned" onclick="showToast('Stärke II ist gesperrt.')" class="glass-card border-red-500/30 bg-red-950/20 rounded-2xl p-6 cursor-pointer">
         <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
         <h3 class="text-lg font-semibold text-white mt-1.5">Stärke II</h3>
       </div>
 
-      <div data-category="banned" onclick="showToast('Totems of Undying sind gesperrt.')" class="glass-card border-red-500/30 bg-red-950/20 rounded-2xl p-6 cursor-pointer">
+      <div data-category="banned" onclick="showToast('Totems sind gesperrt.')" class="glass-card border-red-500/30 bg-red-950/20 rounded-2xl p-6 cursor-pointer">
         <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Gesperrt</span>
         <h3 class="text-lg font-semibold text-white mt-1.5">Totems</h3>
       </div>
@@ -448,13 +518,13 @@
       </div>
     </div>
 
-    <div id="spear-banner" data-category="combat" onclick="showToast('Spear ist während des Kampfes (Combat) deaktiviert.')" class="mt-4 glass-card border-amber-500/40 rounded-2xl p-6 flex items-center gap-4 cursor-pointer">
+    <div id="spear-banner" data-category="combat" onclick="showToast('Spear ist im Combat deaktiviert (SpearLock).')" class="mt-4 glass-card border-amber-500/40 rounded-2xl p-6 flex items-center gap-4 cursor-pointer">
       <div class="w-11 h-11 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 text-amber-400 font-bold text-lg">
         !
       </div>
       <div>
         <h3 class="text-base sm:text-lg font-semibold text-amber-400">Spear im Combat deaktiviert</h3>
-        <p class="text-gray-300 text-sm">Der Spear ist während des Kampfes (Combat) deaktiviert.</p>
+        <p class="text-gray-300 text-sm">Läuft über SpearLock – im Kampf aus.</p>
       </div>
     </div>
   </section>
@@ -463,10 +533,8 @@
     ALARM &middot; Minecraft 26.3 &middot; hosted by noyxr &middot; alarm.swiftservers.org
   </footer>
 
-  <!-- Toast-Hinweis -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-xl bg-black/90 border border-white/15 text-xs sm:text-sm text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 max-w-[90vw] text-center"></div>
 
-  <!-- Nach-oben-Button -->
   <button
     id="scroll-top-btn"
     type="button"
@@ -477,7 +545,6 @@
     &#8593;
   </button>
 
-  <!-- Lightbox -->
   <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-black/92 backdrop-blur-md hidden items-center justify-center p-4 cursor-zoom-out">
     <img id="lightbox-img" src="" alt="Großansicht" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl border border-white/15" />
   </div>
@@ -500,7 +567,7 @@
     function toggleMobileMenu() { document.getElementById("mobile-menu").classList.toggle("hidden"); }
     function closeMobileMenu() { document.getElementById("mobile-menu").classList.add("hidden"); }
 
-    const sections = ["einblicke", "regelwerk", "banned-items"];
+    const sections = ["einblicke", "plugins", "regelwerk", "banned-items"];
     window.addEventListener("scroll", () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
@@ -574,7 +641,7 @@
       document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
       document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-      label.textContent = under24h ? `Startet in Kürze (${START_TIMEZONE})` : `Start in (${START_TIMEZONE})`;
+      label.textContent = under24h ? `Startet gleich (${START_TIMEZONE})` : `Start in (${START_TIMEZONE})`;
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -693,7 +760,7 @@
       });
 
       if (matches === 0) {
-        container.innerHTML = `<p class="text-center text-gray-500 py-8 text-sm">Keine passende Regel für „${q}“ gefunden.</p>`;
+        container.innerHTML = `<p class="text-center text-gray-500 py-8 text-sm">Nichts zu „${q}“ gefunden.</p>`;
       }
     }
 
@@ -764,7 +831,7 @@
       navigator.clipboard.writeText(SERVER_IP).then(() => {
         const fb = document.getElementById("copy-feedback");
         fb.classList.remove("opacity-0");
-        showToast("Server-IP kopiert: alarm.swiftservers.org");
+        showToast("IP kopiert: alarm.swiftservers.org");
         setTimeout(() => fb.classList.add("opacity-0"), 2200);
       });
     }
