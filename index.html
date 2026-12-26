@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALARM | Minecraft 26.3</title>
+  <meta name="description" content="Das Minecraft-Projekt ALARM auf Version 26.3 – hosted by noyxr. Start am 01.01.2027 um 19:00 Uhr CET." />
+
+  <!-- Favicon & Link-Vorschau (Open Graph / Discord / WhatsApp) -->
+  <link rel="icon" type="image/jpeg" href="./Logo%201.jpeg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ALARM | Minecraft 26.3" />
+  <meta property="og:description" content="Server-IP: alarm.swiftservers.org · Start am 01.01.2027 um 19:00 Uhr CET · hosted by noyxr." />
+  <meta property="og:image" content="./Logo%201.jpeg" />
+  <meta name="theme-color" content="#ef4444" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -18,6 +28,17 @@
       background-position: center top;
       background-repeat: no-repeat;
     }
+    @keyframes alarmPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.28), 0 0 24px rgba(239, 68, 68, 0.16);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0), 0 0 36px rgba(239, 68, 68, 0.36);
+      }
+    }
+    .countdown-urgent {
+      animation: alarmPulse 2.2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -25,20 +46,44 @@
   <!-- Navbar -->
   <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="font-bold tracking-wider text-white text-sm sm:text-base">
-        ALARM <span class="text-red-500">|</span> Minecraft 26.3
+      <a href="#top" class="font-bold tracking-wider text-white text-sm sm:text-base flex items-center gap-2">
+        <img src="./Logo%201.jpeg" alt="ALARM Logo" class="w-6 h-6 rounded object-cover border border-white/20" />
+        <span>ALARM <span class="text-red-500">|</span> Minecraft 26.3</span>
       </a>
-      <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-gray-300">
+
+      <!-- Desktop-Menü -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
         <a href="#einblicke" class="hover:text-white transition">Einblicke</a>
         <a href="#regelwerk" class="hover:text-white transition">Regelwerk</a>
         <a href="#banned-items" class="hover:text-white transition">Banned Items</a>
         <a href="#ip" onclick="copyIP(event)" class="hover:text-white transition">Server-IP</a>
       </div>
+
+      <!-- Mobile-Menü Button -->
+      <button
+        type="button"
+        id="menu-toggle"
+        onclick="toggleMobileMenu()"
+        aria-label="Menü öffnen"
+        class="md:hidden w-10 h-10 rounded-lg bg-white/5 border border-white/10 text-white flex items-center justify-center cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile-Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 px-6 py-4 space-y-3 text-sm font-medium text-gray-200">
+      <a href="#einblicke" onclick="closeMobileMenu()" class="block hover:text-red-400 transition">Einblicke</a>
+      <a href="#regelwerk" onclick="closeMobileMenu()" class="block hover:text-red-400 transition">Regelwerk</a>
+      <a href="#banned-items" onclick="closeMobileMenu()" class="block hover:text-red-400 transition">Banned Items</a>
+      <a href="#ip" onclick="copyIP(event); closeMobileMenu();" class="block hover:text-purple-400 transition">Server-IP kopieren</a>
     </div>
   </nav>
 
   <!-- Hero Section -->
-  <header id="top" class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-16 relative">
+  <header id="top" class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 relative">
     <h1 class="text-6xl sm:text-8xl font-extrabold tracking-tight text-red-500 drop-shadow-[0_4px_20px_rgba(239,68,68,0.4)]">
       ALARM
     </h1>
@@ -48,22 +93,34 @@
       Überlebe, baue deine Base und sei bereit, wenn der Alarm losgeht.
     </p>
 
-    <button
-      id="ip"
-      onclick="copyIP(event)"
-      class="mt-8 px-8 py-3.5 rounded-lg bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-semibold text-base sm:text-lg shadow-lg shadow-purple-900/50 transition cursor-pointer"
-    >
-      alarm.swiftservers.org
-    </button>
+    <!-- Server-IP Button + Live Server-Status -->
+    <div class="mt-8 flex flex-col items-center gap-3">
+      <button
+        id="ip"
+        onclick="copyIP(event)"
+        class="px-8 py-3.5 rounded-lg bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-semibold text-base sm:text-lg shadow-lg shadow-purple-900/50 transition cursor-pointer"
+      >
+        alarm.swiftservers.org
+      </button>
+
+      <div id="server-status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/70 border border-white/15 text-xs sm:text-sm text-gray-300 backdrop-blur-sm">
+        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="status-text">Status wird geprüft…</span>
+      </div>
+    </div>
+
     <p id="copy-feedback" class="mt-2 text-xs text-green-400 h-4 opacity-0 transition-opacity duration-300">
       IP in die Zwischenablage kopiert!
     </p>
 
     <!-- Server-Countdown -->
-    <div class="mt-6 bg-black/65 border border-red-500/40 rounded-xl px-6 py-4 backdrop-blur-sm max-w-md w-full">
-      <p id="countdown-label" class="text-xs uppercase tracking-widest text-red-400 font-semibold mb-2">
-        Start in (Europe/Berlin)
-      </p>
+    <div id="countdown-box" class="mt-5 bg-black/65 border border-red-500/40 rounded-xl px-6 py-4 backdrop-blur-sm max-w-md w-full transition">
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span id="countdown-dot" class="w-2 h-2 rounded-full bg-red-500"></span>
+        <p id="countdown-label" class="text-xs uppercase tracking-widest text-red-400 font-semibold">
+          Start in (Europe/Berlin)
+        </p>
+      </div>
       <div id="countdown-display" class="grid grid-cols-4 gap-2 text-center">
         <div class="bg-white/5 rounded-lg py-2">
           <span id="cd-days" class="block text-2xl sm:text-3xl font-extrabold text-white">00</span>
@@ -276,6 +333,17 @@
     ALARM &middot; Minecraft 26.3 &middot; hosted by noyxr &middot; alarm.swiftservers.org
   </footer>
 
+  <!-- Nach-oben-Button -->
+  <button
+    id="scroll-top-btn"
+    type="button"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    aria-label="Nach oben scrollen"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-red-600/90 hover:bg-red-500 text-white shadow-lg shadow-red-950/60 border border-white/15 flex items-center justify-center transition opacity-0 pointer-events-none cursor-pointer"
+  >
+    &#8593;
+  </button>
+
   <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4 cursor-zoom-out">
     <img id="lightbox-img" src="" alt="Großansicht" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border border-white/10" />
   </div>
@@ -285,18 +353,71 @@
     const START_TIMESTAMP = Date.parse("2027-01-01T19:00:00+01:00");
     const START_TIMEZONE = "Europe/Berlin";
 
+    // Mobile Menü
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu").classList.add("hidden");
+    }
+
+    // Nach-oben-Button Sichtbarkeit
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("scroll-top-btn");
+      if (window.scrollY > 500) {
+        btn.classList.remove("opacity-0", "pointer-events-none");
+      } else {
+        btn.classList.add("opacity-0", "pointer-events-none");
+      }
+    });
+
+    // Live Server-Status über mcsrvstat.us
+    async function refreshServerStatus() {
+      const dot = document.getElementById("status-dot");
+      const text = document.getElementById("status-text");
+      try {
+        const res = await fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.online) {
+          const players = data.players ? `${data.players.online}/${data.players.max}` : "0/?";
+          dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+          text.textContent = `Online · ${players} Spieler`;
+        } else {
+          dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
+          text.textContent = "Offline · Start am 01.01.2027, 19:00 Uhr";
+        }
+      } catch {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-gray-400";
+        text.textContent = "Status aktuell nicht abrufbar";
+      }
+    }
+    refreshServerStatus();
+    setInterval(refreshServerStatus, 60000);
+
+    // Countdown + Pulsieren unter 24h
     function updateCountdown() {
       const diff = START_TIMESTAMP - Date.now();
+      const box = document.getElementById("countdown-box");
+      const dot = document.getElementById("countdown-dot");
       const display = document.getElementById("countdown-display");
       const liveMsg = document.getElementById("countdown-live");
       const label = document.getElementById("countdown-label");
 
       if (diff <= 0) {
+        box.classList.remove("countdown-urgent");
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
         display.classList.add("hidden");
         liveMsg.classList.remove("hidden");
+        label.className = "text-xs uppercase tracking-widest text-emerald-400 font-semibold";
         label.textContent = "Status";
         return;
       }
+
+      const under24h = diff <= 86400000;
+      box.classList.toggle("countdown-urgent", under24h);
+      dot.className = under24h
+        ? "w-2 h-2 rounded-full bg-red-500 animate-ping"
+        : "w-2 h-2 rounded-full bg-red-500";
 
       const totalSecs = Math.floor(diff / 1000);
       const days = Math.floor(totalSecs / 86400);
@@ -308,7 +429,7 @@
       document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
       document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
-      label.textContent = `Start in (${START_TIMEZONE})`;
+      label.textContent = under24h ? `Startet in Kürze (${START_TIMEZONE})` : `Start in (${START_TIMEZONE})`;
     }
 
     updateCountdown();
