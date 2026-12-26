@@ -12,7 +12,8 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .hero-bg {
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(14,14,17,0.92) 100%), url('Logo%201.jpeg');
+      background-color: #0e0e11;
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(14,14,17,0.92) 100%), var(--hero-img, url('./Logo%201.jpeg'));
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
@@ -46,7 +47,6 @@
       Überlebe, baue deine Base und sei bereit, wenn der Alarm losgeht.
     </p>
 
-    <!-- Server-IP Button -->
     <button
       id="ip"
       onclick="copyIP(event)"
@@ -93,47 +93,63 @@
   <section id="einblicke" class="max-w-5xl mx-auto px-6 py-20 w-full">
     <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-4">Server-Einblicke</h2>
     <p class="text-center text-gray-400 mb-12 text-sm sm:text-base">
-      Klicke auf ein Bild, um es in voller Größe anzusehen.
+      Wische beim Villager nach links oder rechts – und klicke auf ein Bild für die Großansicht.
     </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Kombinierte Villager-Karte -->
       <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
-        <img
-          src="image_3ef571.jpg"
-          alt="Versteck des einzigen Villagers bei Nacht"
-          onclick="openLightbox(this.src)"
-          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
-        />
+        <div
+          id="villager-slider"
+          class="relative h-64 overflow-hidden select-none touch-pan-y bg-black/60"
+          onpointerdown="startSwipe(event)"
+          onpointerup="endSwipe(event)"
+        >
+          <div id="villager-track" class="flex h-full w-full transition-transform duration-300 ease-out">
+            <div class="min-w-full h-full relative">
+              <img
+                data-candidates="./image_3ef571.jpg,./image_3ef571.jpeg,./image_3ef571.png,./villager-1.jpg,./villager-1.jpeg"
+                alt="Versteck des einzigen Villagers bei Nacht"
+                onclick="openLightbox(this.src)"
+                class="w-full h-full object-cover cursor-pointer"
+              />
+            </div>
+            <div class="min-w-full h-full relative">
+              <img
+                data-candidates="./image_3ea3f4.jpg,./image_3ea3f4.jpeg,./image_3ea3f4.png,./villager-2.jpg,./villager-2.jpeg"
+                alt="Der unsterbliche Villager am Lagerfeuer"
+                onclick="openLightbox(this.src)"
+                class="w-full h-full object-cover cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <button type="button" onclick="moveVillager(-1)" aria-label="Vorheriges Villager-Bild" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition cursor-pointer">&#8249;</button>
+          <button type="button" onclick="moveVillager(1)" aria-label="Nächstes Villager-Bild" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 border border-white/20 text-white flex items-center justify-center transition cursor-pointer">&#8250;</button>
+
+          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-black/50 px-2.5 py-1 rounded-full">
+            <button type="button" onclick="setVillagerSlide(0)" class="villager-dot w-2.5 h-2.5 rounded-full bg-red-500 cursor-pointer" aria-label="Bild 1"></button>
+            <button type="button" onclick="setVillagerSlide(1)" class="villager-dot w-2.5 h-2.5 rounded-full bg-white/40 cursor-pointer" aria-label="Bild 2"></button>
+          </div>
+        </div>
         <div class="p-5">
           <h3 class="text-lg font-semibold text-red-400 mb-1">Der einzige Villager</h3>
           <p class="text-gray-300 text-sm leading-relaxed">
-            Der einzige Villager auf dem gesamten Server – findet ihn! PS: Er tradet Äpfel und ist unsterblich.
+            Der einzige Villager auf dem Server – findet ihn! PS: Er tradet Äpfel und ist unsterblich.
           </p>
         </div>
       </div>
 
+      <!-- Player Wall -->
       <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
-        <img
-          src="image_3ea3f4.jpg"
-          alt="Der unsterbliche Villager am Lagerfeuer"
-          onclick="openLightbox(this.src)"
-          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
-        />
-        <div class="p-5">
-          <h3 class="text-lg font-semibold text-red-400 mb-1">Apfel-Handel am Lagerfeuer</h3>
-          <p class="text-gray-300 text-sm leading-relaxed">
-            Mitten im Wald versteckt wartet er an seinem Lagerfeuer auf euch – und lässt sich nicht aufhalten.
-          </p>
+        <div class="h-64 bg-black/60 overflow-hidden">
+          <img
+            data-candidates="./image_3ea036.jpg,./image_3ea036.jpeg,./image_3ea036.png,./player-wall.jpg,./player-wall.jpeg"
+            alt="Die Player Wall"
+            onclick="openLightbox(this.src)"
+            class="w-full h-full object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+          />
         </div>
-      </div>
-
-      <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
-        <img
-          src="image_3ea036.jpg"
-          alt="Die Player Wall"
-          onclick="openLightbox(this.src)"
-          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
-        />
         <div class="p-5">
           <h3 class="text-lg font-semibold text-red-400 mb-1">Player Wall</h3>
           <p class="text-gray-300 text-sm leading-relaxed">
@@ -142,13 +158,16 @@
         </div>
       </div>
 
+      <!-- Spawn -->
       <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-red-500/40 transition flex flex-col">
-        <img
-          src="image_3e9ff8.jpg"
-          alt="Der Server Spawn"
-          onclick="openLightbox(this.src)"
-          class="w-full h-64 object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
-        />
+        <div class="h-64 bg-black/60 overflow-hidden">
+          <img
+            data-candidates="./image_3e9ff8.jpg,./image_3e9ff8.jpeg,./image_3e9ff8.png,./spawn.jpg,./spawn.jpeg"
+            alt="Der Server Spawn"
+            onclick="openLightbox(this.src)"
+            class="w-full h-full object-cover cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+          />
+        </div>
         <div class="p-5">
           <h3 class="text-lg font-semibold text-red-400 mb-1">Der Spawn</h3>
           <p class="text-gray-300 text-sm leading-relaxed">
@@ -167,22 +186,14 @@
     <p class="text-center text-gray-400 mb-10 text-sm sm:text-base max-w-2xl mx-auto">
       Gültig für alle Teilnehmerinnen und Teilnehmer, Teammitglieder und Gäste. Mit dem Betreten des Servers werden diese Regeln vorbehaltlos anerkannt.
     </p>
-
-    <div id="rules-container" class="space-y-4">
-      <!-- Regeln werden per JS geladen -->
-    </div>
-
-    <p class="mt-8 text-right text-sm font-semibold text-red-400">
-      -By Nox
-    </p>
+    <div id="rules-container" class="space-y-4"></div>
+    <p class="mt-8 text-right text-sm font-semibold text-red-400">-By Nox</p>
   </main>
 
-  <!-- Footer -->
   <footer class="border-t border-white/10 py-6 text-center text-xs text-gray-500">
     ALARM &middot; Minecraft 26.3 &middot; hosted by noyxr &middot; alarm.swiftservers.org
   </footer>
 
-  <!-- Lightbox für große Bilder -->
   <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4 cursor-zoom-out">
     <img id="lightbox-img" src="" alt="Großansicht" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border border-white/10" />
   </div>
@@ -193,9 +204,7 @@
     const RULES_DATA = [
       {
         title: "§ 1 Geltungsbereich & Grundsatz",
-        paragraphs: [
-          "Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server Alarm sowie auf allen zugehörigen Kommunikationsplattformen."
-        ],
+        paragraphs: ["Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server Alarm sowie auf allen zugehörigen Kommunikationsplattformen."],
         bullets: [
           "Umgehungsverbot: Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen. Entscheidend ist nicht nur der exakte Wortlaut, sondern der Sinn und Zweck der jeweiligen Regel. Das Ausnutzen von nicht explizit genannten Lücken im Regelwerk wird genauso geahndet wie ein direkter Regelverstoß.",
           "Unwissenheit schützt vor Strafe nicht: Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten."
@@ -203,9 +212,7 @@
       },
       {
         title: "§ 2 Spielprinzip & Erlaubte Handlungen",
-        paragraphs: [
-          "Das Projekt „Alarm“ ist ein kompetitives Survival-Projekt. Folgende Handlungen sind ausdrücklich erlaubt:"
-        ],
+        paragraphs: ["Das Projekt „Alarm“ ist ein kompetitives Survival-Projekt. Folgende Handlungen sind ausdrücklich erlaubt:"],
         bullets: [
           "PvP: Das Bekämpfen und Töten anderer Spieler ist ohne vorherige Ankündigung zulässig.",
           "Griefing & Raiding: Das Zerstören, Plündern und Verwüsten fremder Basen, Farmen und Bauwerke ist fester Bestandteil des Spielprinzips und jederzeit erlaubt.",
@@ -214,9 +221,7 @@
       },
       {
         title: "§ 3 Verbot von Hacks, Cheats & unerlaubten Modifikationen",
-        paragraphs: [
-          "Jegliche Nutzung von Software, Modifikationen, Ressource-Packs oder Hardware-Hilfsmitteln, die einen unfairen Vorteil gegenüber einem regulären Vanilla-Spieler verschaffen, ist strikt verboten. Dies umfasst insbesondere, aber nicht abschließend:"
-        ],
+        paragraphs: ["Jegliche Nutzung von Software, Modifikationen, Ressource-Packs oder Hardware-Hilfsmitteln, die einen unfairen Vorteil gegenüber einem regulären Vanilla-Spieler verschaffen, ist strikt verboten. Dies umfasst insbesondere, aber nicht abschließend:"],
         bullets: [
           "Combat-Hacks: KillAura, Reach, Velocity/Anti-Knockback, AutoClicker, AimAssist, TriggerBot, Hitbox-Erweiterungen, Crystal/Anchor-Macros.",
           "Movement-Hacks: Fly, Speed, Jesus, Spider, NoFall, Step, Blink, Timer.",
@@ -227,9 +232,7 @@
       },
       {
         title: "§ 4 Verbot von Bugs, Glitches & Exploits",
-        paragraphs: [
-          "Das bewusste Ausnutzen von Spielfehlern, Server-Lags, Plugin-Fehlern oder Mechaniken, die nicht vom Entwicklerteam beabsichtigt sind, ist verboten. Darunter fallen unter anderem:"
-        ],
+        paragraphs: ["Das bewusste Ausnutzen von Spielfehlern, Server-Lags, Plugin-Fehlern oder Mechaniken, die nicht vom Entwicklerteam beabsichtigt sind, ist verboten. Darunter fallen unter anderem:"],
         bullets: [
           "Duplizierung: Jegliche Art der Gegenstands- oder Block-Vervielfältigung.",
           "Out-of-Bounds & Glitches: Das Durchdringen von Wänden, Bedrock oder Barrieren sowie Chunk-Banning/Lag-Maschinen.",
@@ -251,9 +254,7 @@
       },
       {
         title: "§ 6 Respektvoller Umgang & Sozialverhalten",
-        paragraphs: [
-          "Auch wenn im Spiel zerstört und gekämpft wird, gilt außerhalb des Spielprinzips ein Mindestmaß an Respekt. Es heißt: „Hart im Spiel, fair im Ton.“ Verboten sind:"
-        ],
+        paragraphs: ["Auch wenn im Spiel zerstört und gekämpft wird, gilt außerhalb des Spielprinzips ein Mindestmaß an Respekt. Es heißt: „Hart im Spiel, fair im Ton.“ Verboten sind:"],
         bullets: [
           "Schwere Beleidigungen, Mobbing, Drohungen, Rassismus, Sexismus, Extremismus sowie jegliche Form von Diskriminierung.",
           "Doxxing & Real-Life-Angriffe: Das Veröffentlichen oder Androhen von privaten Daten oder DDoS-Angriffe.",
@@ -263,9 +264,7 @@
       },
       {
         title: "§ 7 Account-Sicherheit, Zweitaccounts & Bannumgehung",
-        paragraphs: [
-          "Jeder Spieler haftet uneingeschränkt für seinen eigenen Account. Ausreden wie „Mein Bruder/Freund hat an meinem PC gespielt“ oder „Ich wurde gehackt“ werden nicht anerkannt."
-        ],
+        paragraphs: ["Jeder Spieler haftet uneingeschränkt für seinen eigenen Account. Ausreden wie „Mein Bruder/Freund hat an meinem PC gespielt“ oder „Ich wurde gehackt“ werden nicht anerkannt."],
         bullets: [
           "Strikte Ein-Account-Pflicht: Die Nutzung von Zweitaccounts ist generell verboten und führt sofort zum Bann – völlig unabhängig davon, ob der Hauptaccount aktiv gebannt ist oder nicht. Ebenso ist jegliche Form von Bannumgehung untersagt.",
           "Strafmaß: Permanenter Ausschluss aller beteiligten Accounts sowie eine IP-Sperre."
@@ -284,24 +283,77 @@
     RULES_DATA.forEach((rule) => {
       const card = document.createElement("article");
       card.className = "bg-white/5 border border-white/10 rounded-xl p-6 hover:border-red-500/40 transition";
-
-      const paragraphsHtml = (rule.paragraphs || [])
-        .map((p) => `<p class="text-gray-300 text-sm sm:text-base leading-relaxed mt-2">${p}</p>`)
-        .join("");
-
+      const paragraphsHtml = (rule.paragraphs || []).map((p) => `<p class="text-gray-300 text-sm sm:text-base leading-relaxed mt-2">${p}</p>`).join("");
       const bulletsHtml = (rule.bullets && rule.bullets.length)
-        ? `<ul class="mt-3 space-y-2 list-disc list-inside text-gray-300 text-sm sm:text-base leading-relaxed">${
-            rule.bullets.map((b) => `<li>${b}</li>`).join("")
-          }</ul>`
+        ? `<ul class="mt-3 space-y-2 list-disc list-inside text-gray-300 text-sm sm:text-base leading-relaxed">${rule.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`
         : "";
-
-      card.innerHTML = `
-        <h3 class="text-lg sm:text-xl font-semibold text-red-400">${rule.title}</h3>
-        ${paragraphsHtml}
-        ${bulletsHtml}
-      `;
+      card.innerHTML = `<h3 class="text-lg sm:text-xl font-semibold text-red-400">${rule.title}</h3>${paragraphsHtml}${bulletsHtml}`;
       container.appendChild(card);
     });
+
+    function loadCandidates(urls, onSuccess, onFail) {
+      let i = 0;
+      function tryNext() {
+        if (i >= urls.length) {
+          onFail(urls);
+          return;
+        }
+        const url = urls[i++];
+        const testImg = new Image();
+        testImg.onload = () => onSuccess(url);
+        testImg.onerror = tryNext;
+        testImg.src = url;
+      }
+      tryNext();
+    }
+
+    // Hero-Hintergrund automatisch prüfen
+    loadCandidates(
+      ["./Logo%201.jpeg", "./Logo 1.jpeg", "./logo.jpg", "./logo.jpeg", "./logo.png", "./Logo.jpg"],
+      (url) => {
+        document.getElementById("top").style.setProperty("--hero-img", `url('${url}')`);
+      },
+      () => {}
+    );
+
+    // Galerie-Bilder automatisch prüfen
+    document.querySelectorAll("img[data-candidates]").forEach((img) => {
+      const candidates = img.dataset.candidates.split(",").map((s) => s.trim()).filter(Boolean);
+      loadCandidates(
+        candidates,
+        (url) => {
+          img.src = url;
+        },
+        (tried) => {
+          img.onclick = null;
+          const box = document.createElement("div");
+          box.className = "w-full h-full flex flex-col items-center justify-center p-4 text-center text-xs text-gray-400 bg-black/70";
+          box.innerHTML = `<span class="text-red-400 font-semibold mb-1">Nicht gefunden</span><code class="break-all">${tried[0]}</code>`;
+          img.replaceWith(box);
+        }
+      );
+    });
+
+    let villagerIndex = 0;
+    let swipeStartX = null;
+
+    function setVillagerSlide(index) {
+      villagerIndex = (index + 2) % 2;
+      document.getElementById("villager-track").style.transform = `translateX(-${villagerIndex * 100}%)`;
+      document.querySelectorAll(".villager-dot").forEach((dot, i) => {
+        dot.classList.toggle("bg-red-500", i === villagerIndex);
+        dot.classList.toggle("bg-white/40", i !== villagerIndex);
+      });
+    }
+
+    function moveVillager(delta) { setVillagerSlide(villagerIndex + delta); }
+    function startSwipe(e) { swipeStartX = e.clientX; }
+    function endSwipe(e) {
+      if (swipeStartX === null) return;
+      const diff = e.clientX - swipeStartX;
+      swipeStartX = null;
+      if (Math.abs(diff) > 40) moveVillager(diff < 0 ? 1 : -1);
+    }
 
     function copyIP(e) {
       if (e) e.preventDefault();
@@ -313,6 +365,7 @@
     }
 
     function openLightbox(src) {
+      if (!src) return;
       const lb = document.getElementById("lightbox");
       document.getElementById("lightbox-img").src = src;
       lb.classList.remove("hidden");
