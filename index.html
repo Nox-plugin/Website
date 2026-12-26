@@ -59,8 +59,36 @@
       IP in die Zwischenablage kopiert!
     </p>
 
+    <!-- Server-Countdown -->
+    <div class="mt-6 bg-black/65 border border-red-500/40 rounded-xl px-6 py-4 backdrop-blur-sm max-w-md w-full">
+      <p id="countdown-label" class="text-xs uppercase tracking-widest text-red-400 font-semibold mb-2">
+        Start in (Europe/Berlin)
+      </p>
+      <div id="countdown-display" class="grid grid-cols-4 gap-2 text-center">
+        <div class="bg-white/5 rounded-lg py-2">
+          <span id="cd-days" class="block text-2xl sm:text-3xl font-extrabold text-white">00</span>
+          <span class="text-[11px] text-gray-400">Tage</span>
+        </div>
+        <div class="bg-white/5 rounded-lg py-2">
+          <span id="cd-hours" class="block text-2xl sm:text-3xl font-extrabold text-white">00</span>
+          <span class="text-[11px] text-gray-400">Std</span>
+        </div>
+        <div class="bg-white/5 rounded-lg py-2">
+          <span id="cd-mins" class="block text-2xl sm:text-3xl font-extrabold text-white">00</span>
+          <span class="text-[11px] text-gray-400">Min</span>
+        </div>
+        <div class="bg-white/5 rounded-lg py-2">
+          <span id="cd-secs" class="block text-2xl sm:text-3xl font-extrabold text-red-400">00</span>
+          <span class="text-[11px] text-gray-400">Sek</span>
+        </div>
+      </div>
+      <p id="countdown-live" class="hidden text-2xl sm:text-3xl font-extrabold tracking-wide text-green-400 py-2">
+        Server beginnt
+      </p>
+    </div>
+
     <!-- 3 Feature Icons -->
-    <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-3xl w-full">
+    <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-10 max-w-3xl w-full">
       <div class="flex flex-col items-center gap-3">
         <div class="w-14 h-14 rounded-full border-2 border-white/80 flex items-center justify-center bg-black/30">
           <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -254,6 +282,37 @@
 
   <script>
     const SERVER_IP = "alarm.swiftservers.org";
+    const START_TIMESTAMP = Date.parse("2027-01-01T19:00:00+01:00");
+    const START_TIMEZONE = "Europe/Berlin";
+
+    function updateCountdown() {
+      const diff = START_TIMESTAMP - Date.now();
+      const display = document.getElementById("countdown-display");
+      const liveMsg = document.getElementById("countdown-live");
+      const label = document.getElementById("countdown-label");
+
+      if (diff <= 0) {
+        display.classList.add("hidden");
+        liveMsg.classList.remove("hidden");
+        label.textContent = "Status";
+        return;
+      }
+
+      const totalSecs = Math.floor(diff / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      label.textContent = `Start in (${START_TIMEZONE})`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
     const RULES_DATA = [
       {
