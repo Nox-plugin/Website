@@ -53,7 +53,6 @@
       mask-image: linear-gradient(to bottom, transparent 20%, black 100%);
       -webkit-mask-image: linear-gradient(to bottom, transparent 20%, black 100%);
     }
-    /* Weicher Farb-Glow statt hartem Strich */
     .section-divider {
       position: relative;
       height: 44px;
@@ -192,9 +191,19 @@
           <span class="text-[11px] px-2 py-0.5 rounded bg-black/35 text-purple-200 group-hover:bg-black/50 transition shrink-0">COPY</span>
         </button>
 
-        <div id="server-status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs sm:text-sm text-gray-300 backdrop-blur-md">
-          <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="status-text">Status wird geprüft…</span>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <div id="server-status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs sm:text-sm text-gray-300 backdrop-blur-md">
+            <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="status-text">Status wird geprüft…</span>
+          </div>
+          <button
+            type="button"
+            onclick="refreshServerStatus(true)"
+            aria-label="Status jetzt aktualisieren"
+            class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-gray-200 transition cursor-pointer"
+          >
+            Aktualisieren
+          </button>
         </div>
       </div>
 
@@ -553,6 +562,8 @@
     const SERVER_IP = "alarm.swiftservers.org";
     const START_TIMESTAMP = Date.parse("2027-01-01T19:00:00+01:00");
     const START_TIMEZONE = "Europe/Berlin";
+    const STATUS_POLL_MS = 25000;
+    const STATUS_TIMEOUT_MS = 5000;
     const VILLAGER_IMAGES = ["./2026-12-25_20.40.56.png", "./2026-12-25_20.59.06.png"];
 
     let toastTimer;
@@ -587,27 +598,65 @@
       });
     });
 
-    async function refreshServerStatus() {
+    async function fetchJsonWithTimeout(url, timeoutMs = STATUS_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    let statusInFlight = false;
+    async function refreshServerStatus(manual = false) {
+      if (statusInFlight) return;
+      statusInFlight = true;
+
       const dot = document.getElementById("status-dot");
       const text = document.getElementById("status-text");
+      const stamp = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      if (manual) {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+        text.textContent = "Aktualisiere…";
+      }
+
       try {
-        const res = await fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`, { cache: "no-store" });
-        const data = await res.json();
+        const data = await fetchJsonWithTimeout(`https://api.mcsrvstat.us/3/${SERVER_IP}?_t=${Date.now()}`);
         if (data && data.online) {
-          const players = data.players ? `${data.players.online}/${data.players.max}` : "0/?";
+          const online = data.players?.online ?? 0;
+          const max = data.players?.max ?? "?";
           dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
-          text.textContent = `Online · ${players} Spieler`;
+          text.textContent = `Online · ${online}/${max} Spieler (${stamp})`;
+          return;
+        }
+
+        const fb = await fetchJsonWithTimeout(`https://api.mcstatus.io/v2/status/java/${SERVER_IP}?_t=${Date.now()}`);
+        if (fb && fb.online) {
+          const online = fb.players?.online ?? 0;
+          const max = fb.players?.max ?? "?";
+          dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+          text.textContent = `Online · ${online}/${max} Spieler (${stamp})`;
         } else {
           dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
-          text.textContent = "Offline · Start am 01.01.2027, 19:00 Uhr";
+          text.textContent = `Offline · Start am 01.01.2027, 19:00 Uhr (${stamp})`;
         }
       } catch {
         dot.className = "w-2.5 h-2.5 rounded-full bg-gray-400";
-        text.textContent = "Status aktuell nicht abrufbar";
+        text.textContent = `Status aktuell nicht abrufbar (${stamp})`;
+      } finally {
+        statusInFlight = false;
       }
     }
+
     refreshServerStatus();
-    setInterval(refreshServerStatus, 60000);
+    setInterval(() => refreshServerStatus(false), STATUS_POLL_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshServerStatus(false);
+    });
 
     function updateCountdown() {
       const diff = START_TIMESTAMP - Date.now();
