@@ -191,19 +191,9 @@
           <span class="text-[11px] px-2 py-0.5 rounded bg-black/35 text-purple-200 group-hover:bg-black/50 transition shrink-0">COPY</span>
         </button>
 
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <div id="server-status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs sm:text-sm text-gray-300 backdrop-blur-md">
-            <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="status-text">Status wird geprüft…</span>
-          </div>
-          <button
-            type="button"
-            onclick="refreshServerStatus(true)"
-            aria-label="Status jetzt aktualisieren"
-            class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-gray-200 transition cursor-pointer"
-          >
-            Aktualisieren
-          </button>
+        <div id="server-status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs sm:text-sm text-gray-300 backdrop-blur-md">
+          <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="status-text">Status wird geprüft…</span>
         </div>
       </div>
 
@@ -611,18 +601,12 @@
     }
 
     let statusInFlight = false;
-    async function refreshServerStatus(manual = false) {
+    async function refreshServerStatus() {
       if (statusInFlight) return;
       statusInFlight = true;
 
       const dot = document.getElementById("status-dot");
       const text = document.getElementById("status-text");
-      const stamp = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-
-      if (manual) {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
-        text.textContent = "Aktualisiere…";
-      }
 
       try {
         const data = await fetchJsonWithTimeout(`https://api.mcsrvstat.us/3/${SERVER_IP}?_t=${Date.now()}`);
@@ -630,7 +614,7 @@
           const online = data.players?.online ?? 0;
           const max = data.players?.max ?? "?";
           dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
-          text.textContent = `Online · ${online}/${max} Spieler (${stamp})`;
+          text.textContent = `Online · ${online}/${max} Spieler`;
           return;
         }
 
@@ -639,23 +623,23 @@
           const online = fb.players?.online ?? 0;
           const max = fb.players?.max ?? "?";
           dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
-          text.textContent = `Online · ${online}/${max} Spieler (${stamp})`;
+          text.textContent = `Online · ${online}/${max} Spieler`;
         } else {
           dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
-          text.textContent = `Offline · Start am 01.01.2027, 19:00 Uhr (${stamp})`;
+          text.textContent = "Offline · Start am 01.01.2027, 19:00 Uhr";
         }
       } catch {
         dot.className = "w-2.5 h-2.5 rounded-full bg-gray-400";
-        text.textContent = `Status aktuell nicht abrufbar (${stamp})`;
+        text.textContent = "Status aktuell nicht abrufbar";
       } finally {
         statusInFlight = false;
       }
     }
 
     refreshServerStatus();
-    setInterval(() => refreshServerStatus(false), STATUS_POLL_MS);
+    setInterval(refreshServerStatus, STATUS_POLL_MS);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) refreshServerStatus(false);
+      if (!document.hidden) refreshServerStatus();
     });
 
     function updateCountdown() {
